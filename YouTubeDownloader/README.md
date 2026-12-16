@@ -41,3 +41,31 @@ python3 main.py
 - `main.py` — `YoutubeDownloaderAPP` GUI built with `customtkinter`
 - `downloader.py` — `VideoDownloader` engine powered by `yt-dlp` and `ffmpeg`
 - `__init__.py` — Package marker
+
+## Building a Desktop App (macOS / Windows)
+
+Package the app into a standalone executable using **PyInstaller** (run on macOS for `.app`, or on Windows for `.exe`):
+
+```bash
+python3 -m pip install pyinstaller
+```
+
+**macOS (`.app`):**
+```bash
+pyinstaller --noconfirm --windowed --name "YouTube Downloader" \
+  --paths . \
+  --collect-all customtkinter \
+  --collect-all imageio_ffmpeg \
+  main.py
+```
+Output: `dist/YouTube Downloader.app`
+
+**Windows (`.exe`):**
+```cmd
+pyinstaller --noconfirm --windowed --name "YouTube Downloader" ^
+  --paths . ^
+  --collect-all customtkinter ^
+  --collect-all imageio_ffmpeg ^
+  main.py
+```
+Output: `dist\YouTube Downloader\YouTube Downloader.exe`
